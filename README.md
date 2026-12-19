@@ -36,3 +36,7 @@ samsung-galaxybook-5g
   "tooltip": true
 }
 ```
+
+## License
+
+[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE).

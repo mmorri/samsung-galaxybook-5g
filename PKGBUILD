@@ -6,21 +6,24 @@ pkgrel=1
 pkgdesc='Samsung Galaxy Book 5G/LTE modem helpers and Omarchy Waybar UI'
 arch=('any')
 url='https://github.com/mmorri/samsung-galaxybook-5g'
-license=('MIT')
+license=('LicenseRef-MITNC-1.0')
 depends=('fuzzel' 'iproute2' 'jq' 'libnotify' 'modemmanager' 'polkit' 'systemd')
 install="$pkgname.install"
 source=(
+  'LICENSE'
   'samsung-galaxybook-5g'
   'samsung-galaxybook-5g-status'
   'samsung-galaxybook-5gctl'
   'samsung-galaxybook-5g-setup-omarchy'
 )
-sha256sums=('643baca3951f793b87da253392a4b253605fa9293669cae8856525ad7899d588'
+sha256sums=('f3ecfc1c0a3e59bfd2be58edf72d08d756f8c8bf7ad0581d39697cbfaf100c2a'
+            '643baca3951f793b87da253392a4b253605fa9293669cae8856525ad7899d588'
             'f80f53459e73ce1aef7f52baa5c4b7ef9bab4461f4edf70700a5e7f2595c4456'
             '5b8d1447801d2349d641ff97ae814c23454e5caa7ed50223ed88896d53160a06'
             '795006edc9dfb9678b11b2631e6d7a8122fc187f7ff8d9134de76a32f757b193')
 
 package() {
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   install -Dm755 samsung-galaxybook-5g "$pkgdir/usr/bin/samsung-galaxybook-5g"
   install -Dm755 samsung-galaxybook-5g-status "$pkgdir/usr/bin/samsung-galaxybook-5g-status"
   install -Dm755 samsung-galaxybook-5gctl "$pkgdir/usr/bin/samsung-galaxybook-5gctl"
